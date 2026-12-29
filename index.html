@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn tập Lịch sử 11</title>
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">LS</div>
+      <div>
+        <strong>Lịch sử 11</strong>
+        <span>Ôn tập cuối kì I</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item active" data-view="practice">
+        <span class="nav-icon">◎</span><span>Làm bài</span>
+      </button>
+      <button class="nav-item" data-view="overview">
+        <span class="nav-icon">▦</span><span>Tổng quan</span>
+      </button>
+    </nav>
+
+    <div class="side-progress">
+      <div class="progress-head"><span>Tiến độ</span><strong id="sidePercent">0%</strong></div>
+      <div class="track"><div id="sideBar" class="track-fill"></div></div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <button id="menuBtn" class="menu-btn" aria-label="Mở menu">☰</button>
+      <div class="exam-title">
+        <span>Đề ôn tập</span>
+        <strong>100 câu trắc nghiệm</strong>
+      </div>
+      <div class="top-actions">
+        <button id="shuffleBtn" class="icon-btn" title="Xáo câu và làm mới">↻</button>
+        <div class="timer"><span>∞</span><strong>Không giới hạn</strong></div>
+      </div>
+    </header>
+
+    <section id="practiceView" class="view active">
+      <div class="workspace">
+        <article class="question-card">
+          <div class="question-meta">
+            <span id="questionType" class="type-badge">Câu nhiều lựa chọn</span>
+            <span id="questionNumber">Câu 1 / 100</span>
+          </div>
+          <h1 id="questionText"></h1>
+          <div id="answers" class="answers"></div>
+          <div id="explanation" class="explanation" hidden></div>
+          <div class="question-footer">
+            <button id="prevBtn" class="btn secondary">← Câu trước</button>
+            <button id="nextBtn" class="btn primary">Câu tiếp theo →</button>
+          </div>
+        </article>
+
+        <aside class="panel">
+          <div class="panel-top">
+            <strong>Bản đồ câu hỏi</strong>
+            <span id="answeredCount">0/100</span>
+          </div>
+          <div class="legend">
+            <span><i class="dot done"></i>Đã chọn</span>
+            <span><i class="dot current"></i>Đang làm</span>
+          </div>
+          <div id="questionGrid" class="question-grid"></div>
+          <button id="submitBtn" class="submit-btn">Nộp bài</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="overviewView" class="view">
+      <div class="overview-wrap">
+        <h1>Kết quả ôn tập</h1>
+        <div class="score-card">
+          <div class="score-ring"><strong id="scoreValue">0</strong><span>điểm</span></div>
+          <div>
+            <h2 id="scoreTitle">Chưa làm bài</h2>
+            <p id="scoreDetail">Chọn đáp án để bắt đầu luyện tập.</p>
+          </div>
+        </div>
+        <div class="stat-grid">
+          <div><span>Đúng</span><strong id="correctCount">0</strong></div>
+          <div><span>Sai</span><strong id="wrongCount">0</strong></div>
+          <div><span>Chưa làm</span><strong id="unansweredCount">100</strong></div>
+        </div>
+        <div class="overview-actions">
+          <button id="reviewBtn" class="btn secondary">Xem lại câu hỏi</button>
+          <button id="retryBtn" class="btn primary" hidden>Làm lại bài · Xáo câu</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="resultModal" class="modal" hidden>
+    <div class="modal-card">
+      <button id="closeModal" class="modal-close">×</button>
+      <div class="modal-icon">✓</div>
+      <h2>Hoàn thành bài làm</h2>
+      <p id="modalSummary"></p>
+      <button id="modalResult" class="btn primary">Xem kết quả</button>
+    </div>
+  </div>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>
